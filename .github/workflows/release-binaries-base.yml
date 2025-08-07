@@ -15,10 +15,10 @@ permissions:
 jobs:
   release-binaries:
     name: Release compiled binaries for Linux/${{inputs.arch}}
-    runs-on: ${{inputs.runner}}
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
-        go: [ '1.24' ]
+        go: ['1.24']
     permissions:
       contents: write
     steps:
@@ -36,11 +36,13 @@ jobs:
           GOOS: linux
           GOARCH: ${{ inputs.arch }}
       - name: Upload release asset
-        uses: actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5 # v1
+        uses: 
+          actions/upload-release-asset@e8f9f06c4b078e705bd2ea027f0926603fc9b4d5     # v1
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
           upload_url: ${{ github.event.release.upload_url }}
           asset_path: ./bin/beyla.tar.gz
-          asset_name: beyla-linux-${{ inputs.arch }}-${{ github.event.release.tag_name }}.tar.gz
+          asset_name: beyla-linux-${{ inputs.arch }}-${{ 
+            github.event.release.tag_name }}.tar.gz
           asset_content_type: application/gzip

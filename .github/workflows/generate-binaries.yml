@@ -12,19 +12,21 @@ on:
 
 jobs:
   generate-binaries:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.release.tag_name || github.event.inputs.tag_name }}
+          ref: ${{ github.event.release.tag_name || github.event.inputs.tag_name
+            }}
           fetch-depth: 0
 
       - name: Configure Git
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name || github.event.inputs.tag_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || 
+            github.event.inputs.tag_name }}
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git config --local user.name "GitHub Actions"
@@ -38,7 +40,7 @@ jobs:
           find . -name "*_bpfel.o" -type f -exec git add -f {} \;
           find . -name "*_bpfel.go" -type f -exec git add -f {} \;
           find . -name "grafana-opentelemetry-java.jar" -type f -exec git add -f {} \;
-          
+
           # If no changes, create a dummy file to verify workflow execution
           if [[ -z $(git status --porcelain) ]]; then
             echo "No changes detected in binary files"
@@ -46,7 +48,8 @@ jobs:
 
       - name: Commit and push generated binaries
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name || github.event.inputs.tag_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || 
+            github.event.inputs.tag_name }}
         run: |
           # Only commit if there are changes to commit
           if ! git diff --staged --quiet; then

@@ -2,7 +2,7 @@ name: Backport PR creator
 on:
   pull_request:
     types: [closed]
-    branches: [ 'main' ]
+    branches: ['main']
 
 # Set restrictive permissions at workflow level
 permissions:
@@ -12,8 +12,9 @@ jobs:
   main:
     # Only run this job when a PR was merged (not just closed without merging)
     # And make sure we only run this on our own repository, not on forks
-    if: github.repository == 'grafana/beyla' && github.event.pull_request.merged == true
-    runs-on: ubuntu-latest
+    if: github.repository == 'grafana/beyla' && github.event.pull_request.merged
+      == true
+    runs-on: puzl-ubuntu-latest
     # Grant specific permissions needed only for this job
     permissions:
       pull-requests: write
